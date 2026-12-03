@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Inter_Tight } from "next/font/google";
@@ -33,9 +33,11 @@ const LAYOUT = [
 ];
 
 /* Heading broken into lines of words: [text, tone] */
+const ROTATE_WORDS = ["design", "build", "deploy"];
+
 const LINES = [
-  [["From", "g"], ["concept", "b"], ["ICON", "i"], ["to", "g"], ["product", "b"]],
-  [["built", "b"], ["through", "g"], ["real", "b"], ["process", "b"]],
+  [["I", "b"], ["don't", "g"], ["just", "g"], ["imagine.", "g"]],
+  [["I", "b"], ["__ROTATE__", "b"]],
 ];
 
 export default function Hero() {
@@ -166,7 +168,17 @@ export default function Hero() {
       className={`${font.className} relative h-screen min-h-[65vh] w-full overflow-hidden bg-[#fff] text-black`}
     >
       {/* ---------- Copy ---------- */}
-      <div className="relative z-50 mx-auto flex max-w-[90vw] flex-col items-center px-6 pt-40 text-center md:pt-60">
+      <div className="relative z-10 mx-auto flex max-w-[90vw] flex-col items-center px-6 pt-40 text-center md:pt-35">
+         <a
+          href="#contact"
+          className="mt-6 inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-[#f4f4f4] px-6 py-[9px] text-[0.75vw] font-semibold tracking-[-0.02em] text-black shadow-[0_4px_10px_rgba(0,0,0,0.12)] transition-shadow hover:shadow-[0_2px_6px_rgba(0,0,0,0.12)]"
+        >
+          <span
+            className="h-2 w-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]"
+            aria-hidden="true"
+          />
+          Available
+        </a>
         <h1 className="text-[2vw] font-medium leading-[1.02] tracking-[-0.05em] sm:text-[2.75vw] md:text-[3.5vw]">
           {LINES.map((line, li) => (
             <span key={li} className="block">
@@ -175,20 +187,26 @@ export default function Hero() {
                   key={wi}
                   className="mr-[0.22em] inline-block overflow-hidden pb-[0.1em] align-bottom last:mr-0"
                 >
-                  <span
-                    className={`word inline-block ${tone === "g" ? "text-[#8a8a8a]" : "text-black"}`}
-                  >
-                    {tone === "i" ? <HeroIcon /> : text}
-                  </span>
+                  {text === "__ROTATE__" ? (
+                    <RotatingWord />
+                  ) : (
+                    <span
+                      className={`word inline-block ${tone === "g" ? "text-[#8a8a8a]" : "text-black"}`}
+                    >
+                      {text}
+                    </span>
+                  )}
                 </span>
               ))}
             </span>
           ))}
         </h1>
 
-        <p className="hero-sub mt-5 text-[0.75vw] font-medium tracking-[-0.01em] text-black/50 md:text-[0.8vw]">
-          Turning concepts into working digital products.
+        <p className="hero-sub mt-5 max-w-[60vw] mx-auto text-[0.75vw] font-medium tracking-[-0.01em] text-black/50 md:text-[0.8vw] md:max-w-[30vw]">
+         I'm Yoftahe Tadele, a digital designer creating refined websites and digital experiences with clarity, purpose and character.
         </p>
+
+      
 
         <a
           href="#work"
@@ -217,7 +235,7 @@ export default function Hero() {
         {CARDS.map((c, i) => (
           <div
             key={c.alt}
-            className="card-outer absolute bottom-0 left-1/2 w-[77vw] sm:w-[55vw] lg:w-[min(46vw,648px)]"
+            className="card-outer absolute bottom-0 left-1/2 w-[82vw] sm:w-[60vw] lg:w-[min(51vw,680px)]"
             style={{ zIndex: i === 1 ? 30 : 20 }}
           >
             <div
@@ -242,22 +260,35 @@ export default function Hero() {
   );
 }
 
-/* Small inline icon between "concept" and "to" — replace with your own */
-function HeroIcon() {
+/* ---------- rotating word with blur transition (button-styled) ---------- */
+function RotatingWord() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const id = setInterval(() => setIndex((i) => (i + 1) % ROTATE_WORDS.length), 2400);
+    return () => clearInterval(id);
+  }, []);
+
   return (
-    <svg
-      width="1.05em"
-      height="1.05em"
-      viewBox="0 0 48 48"
-      className="-mb-[0.08em] inline-block"
-      aria-hidden="true"
-    >
-      <rect x="6" y="2" width="36" height="44" rx="8" fill="#b7c4e6" />
-      <rect x="11" y="8" width="26" height="20" rx="3" fill="#4a5a86" />
-      <rect x="14" y="11" width="20" height="14" rx="1.5" fill="#9fd8c4" />
-      <circle cx="16" cy="37" r="3.2" fill="#e0457b" />
-      <circle cx="26" cy="37" r="3.2" fill="#e0457b" />
-      <rect x="32" y="34" width="5" height="6" rx="2" fill="#4a5a86" />
-    </svg>
+    <span className="relative inline-block h-[1em] w-[5em] align-top px-2.5 py-0.5 rounded bg-accent text-accent-foreground" style={{ transform: "translateY(8px)" }}>
+      {ROTATE_WORDS.map((w, i) => {
+        const active = i === index;
+        return (
+          <span
+            key={w}
+            className="absolute left-0 top-0 transition-all duration-700 ease-out"
+            style={{
+              opacity: active ? 1 : 0,
+              filter: active ? "blur(0px)" : "blur(8px)",
+              transform: active ? "translateY(0)" : "translateY(-60%)",
+            }}
+          >
+            {w}
+          </span>
+        );
+      })}
+    </span>
   );
 }
