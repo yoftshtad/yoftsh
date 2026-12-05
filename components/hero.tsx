@@ -162,7 +162,7 @@ export default function Hero() {
     <section
       ref={root}
       className={`${font.className}
-        relative flex min-h-[70svh] w-full flex-col overflow-hidden bg-white text-black sm:min-h-[100svh]
+        relative flex min-h-[70svh] w-full flex-col overflow-hidden bg-white text-black sm:min-h-[100svh] mb-50
         [--card-w:min(76vw,380px)]
         sm:[--card-w:min(62vw,560px)]
         lg:[--card-w:min(50vw,700px)]

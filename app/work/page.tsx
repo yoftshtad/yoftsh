@@ -60,8 +60,8 @@ export default function WorkPage() {
     <main className="min-h-screen bg-background px-6 pb-24 text-foreground">
       <section ref={headerRef} data-visible={headerVisible ? 'true' : 'false'} className="work-entrance mx-auto max-w-[1220px] pt-14 sm:pt-16 mb-12">
         <div className="flex flex-col items-center text-center">
-          <h1 className="font-sans text-[clamp(5rem,11vw,9rem)] font-black leading-[0.82] tracking-[-0.105em]">WORK</h1>
-          <p className="mt-9 max-w-[550px] text-[17px] font-medium leading-[1.15] tracking-[-0.025em] text-muted-foreground sm:text-[18px]">
+          <h1 className="text-[clamp(5rem,11vw,9rem)] font-medium leading-[1.02] tracking-[-0.05em]">WORK</h1>
+          <p className="mt-9 max-w-[550px] text-[17px] font-medium leading-snug tracking-[-0.01em] text-black/50 sm:text-[18px]">
             A collection of selected websites and digital experiences, shaped
             <br className="hidden sm:block" /> through thoughtful design, interaction and visual direction.
           </p>

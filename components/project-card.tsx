@@ -20,8 +20,8 @@ export function ProjectCard({ name, type, image, slug }: ProjectCardProps) {
         </div>
         <div className="mt-6 flex items-start justify-between gap-4 max-w-[90%] mx-auto">
           <div>
-            <h3 className="text-[22px] font-bold leading-none tracking-[-0.06em]">{name}</h3>
-            <p className="mt-3 text-[18px] leading-none tracking-[-0.025em] text-muted-foreground">{type}</p>
+            <h3 className="text-[22px] font-medium leading-[1.02] tracking-[-0.05em]">{name}</h3>
+            <p className="mt-3 text-[18px] font-medium leading-snug tracking-[-0.01em] text-black/50">{type}</p>
           </div>
           <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-[4px] bg-primary text-xl leading-none text-primary-foreground transition-transform group-hover:scale-105" aria-hidden="true">
             ↗

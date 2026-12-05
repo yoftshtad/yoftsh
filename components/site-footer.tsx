@@ -11,8 +11,6 @@ const WORDS = ['build', 'create']
 const menu = [
   { label: 'Work', href: '#work' },
   { label: 'Services', href: '#services' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'Blog', href: '#blog' },
 ]
 
 /* ---------- icons ---------- */
@@ -117,7 +115,7 @@ export function SiteFooter() {
     >
       <div className="mx-auto max-w-[992px] px-6 pt-24">
         {/* ---------- Heading ---------- */}
-        <h2 className="text-[44px] font-medium leading-[0.95] tracking-[-0.05em] md:text-[72px]">
+        <h2 className="text-[44px] font-medium leading-[1.02] tracking-[-0.05em] md:text-[72px]">
           <span className="sr-only">Let’s build incredible work together.</span>
           <span aria-hidden="true">
             <span className="block">
@@ -130,24 +128,24 @@ export function SiteFooter() {
         {/* ---------- Contact row ---------- */}
         <div className="mt-14 grid gap-8 sm:grid-cols-3">
           <div>
-            <p className="text-[14px] font-medium text-[#8a8a8a]">Email</p>
+            <p className="text-[14px] font-medium leading-snug tracking-[-0.01em] text-[#8a8a8a]">Email</p>
             <a
               href="mailto:joseph@launchnow.design"
-              className="mt-2 block text-[18px] font-medium tracking-[-0.02em] hover:opacity-70"
+              className="mt-2 block text-[18px] font-medium leading-snug tracking-[-0.01em] hover:opacity-70"
             >
-              joseph@launchnow.design
+              yoftahetadele1@gmail.com
             </a>
           </div>
 
           <div>
-            <p className="text-[14px] font-medium text-[#8a8a8a]">Call Me</p>
-            <a href="#book" className="mt-2 block text-[18px] font-medium tracking-[-0.02em] hover:opacity-70">
-              Book Now
+            <p className="text-[14px] font-medium leading-snug tracking-[-0.01em] text-[#8a8a8a]">Call Me</p>
+            <a href="#book" className="mt-2 block text-[18px] font-medium leading-snug tracking-[-0.01em] hover:opacity-70">
+              +251 956 262 290
             </a>
           </div>
 
           <div>
-            <p className="text-[14px] font-medium text-[#8a8a8a]">Social</p>
+            <p className="text-[14px] font-medium leading-snug tracking-[-0.01em] text-[#8a8a8a]">Social</p>
             <div className="mt-2 flex items-center gap-2">
               <a
                 href="#"
@@ -176,25 +174,25 @@ export function SiteFooter() {
 
         <div className="mt-7 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <p className="text-[13px] font-medium text-[#8a8a8a]">Menu</p>
+            <p className="text-[13px] font-medium leading-snug tracking-[-0.01em] text-[#8a8a8a]">Menu</p>
             <ul className="mt-4 flex gap-2.5">
               {menu.map((m) => (
                 <li key={m.label}>
-                  <Link href={m.href} className="text-[13px] font-semibold hover:opacity-70">
+                  <Link href={m.href} className="text-[13px] font-medium hover:opacity-70">
                     {m.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
-          <p className="text-[13px] font-medium text-[#bdbdbd]">© 2026 Joseph Alexander</p>
+          <p className="text-[13px] font-medium leading-snug tracking-[-0.01em] text-[#bdbdbd]">© 2026 Yoftahe Tadele</p>
         </div>
       </div>
 
       {/* ---------- Giant name, centered ---------- */}
       <div className="mx-auto mt-20 h-[150px] max-w-[992px] px-6 md:h-[190px] flex items-center justify-center">
         <p
-          className="select-none text-center font-semibold uppercase leading-[0.85] tracking-[-0.04em]"
+          className="select-none text-center font-medium uppercase leading-[1.02] tracking-[-0.05em]"
           style={{
             fontSize: 'clamp(120px, 24vw, 340px)',
           }}
@@ -206,8 +204,8 @@ export function SiteFooter() {
       {/* ---------- Floating contact pill ---------- */}
       <div className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 min-w-[260px] rounded-full border border-white/40 bg-gradient-to-r from-[#bdbdbd]/90 to-[#8f8f8f]/70 py-2 pl-6 pr-2 shadow-[0_8px_30px_rgba(0,0,0,0.45)] backdrop-blur-md">
         <div className="leading-tight">
-          <p className="text-[14px] font-semibold tracking-[-0.02em] text-black">Speak to me</p>
-          <p className="hidden sm:block text-[12px] font-medium text-black/55">Email or book a call</p>
+          <p className="text-[14px] font-medium leading-[1.02] tracking-[-0.05em] text-black">Speak to me</p>
+          <p className="hidden sm:block text-[12px] font-medium leading-snug tracking-[-0.01em] text-black/55">Email or book a call</p>
         </div>
         <div className="flex items-center gap-2">
           <a

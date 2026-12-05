@@ -1,106 +1,341 @@
-'use client'
+"use client";
 
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef } from "react";
+import { Inter_Tight } from "next/font/google";
 import { ProjectConfig } from '../project-types'
 
 export const projectConfig: ProjectConfig = {
   slug: 'mood-mosaic',
   name: 'The Mood Mosaic',
   type: 'Digital Experience',
-  thumbnail: '/mood-mosaic/Mood-mosaic.png',
+  thumbnail: '/mood-mosaic/vintage-desktop-oak-desk.png',
   description: 'A focused interface system for presenting culture, stories and selected work with clarity.',
 }
 
-const heroImage = '/mood-mosaic/Mood-mosaic.png'
-const detailImages = [
-  '/mood-mosaic/about.png',
-  '/mood-mosaic/collections.png',
-  '/mood-mosaic/webapp.png',
-  '/mood-mosaic/full-homepage.png',
-  
-]
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║                     ✏️  EDIT YOUR CONTENT HERE                    ║
+   ╚══════════════════════════════════════════════════════════════════╝
 
-const overview = `The Mood Mosaic is a focused interface system for presenting culture, stories, and selected work with clarity. The design emphasizes content hierarchy and editorial rhythm over decorative flourishes. It's built for organizations that publish long-form content, cultural programming, and archival work — where the interface should disappear and let the content speak.`
+   HOW TO USE
+   ─────────────────────────────────────────────────────────────────
+   • Images:  put files in  /public/cadence/  and write the path
+              like "/cadence/01.png"  (a full https:// link works too).
+              Just replace the Unsplash links below.
+   • Videos:  use a .mp4 or .webm path. The page detects it by itself.
+              To set a poster image use:
+              { src: "/cadence/demo.mp4", poster: "/cadence/demo.png" }
+   • Alt text (optional):  { src: "/cadence/01.png", alt: "Homepage" }
+   • Bold text:  wrap words in **double asterisks** inside `text`.
+   • Heading / text are optional. Leave them out and the block shows
+     only images.
 
-const challenge = `Cultural platforms often overwhelm users with dense content, competing navigation, and visual noise. The challenge was designing a system that feels spacious and editorial while handling diverse content types: articles, events, exhibitions, artist profiles, and archival materials. It needed to scale from a single story to a thousand without losing coherence.`
+   LAYOUT  (how many images sit side by side)
+     "full"  → 1 image across
+     "two"   → 2 images across
+     "three" → 3 images across
+     (all of them stack in one column on phones)
 
-const solution = `We built The Mood Mosaic around a modular content system with flexible grid layouts, strong typographic hierarchy, and subtle interaction patterns. A unified content block system handles all content types through composition rather than rigid templates. Reading modes adapt to content length. The result is a platform that elevates content while staying intuitive and performant — the interface genuinely disappears.`
+   RATIO  (shape of each image, optional)
+     "landscape" → 16:10  (default for "two" / "three")  ← website shots
+     "wide"      → 16:9   (default for "full")
+     "portrait"  → 3:4    ← mobile screenshots
+     "square"    → 1:1
 
-const createObserver = (ref: React.RefObject<HTMLElement | null>, setVisible: (v: boolean) => void) => {
-  const section = ref.current
-  if (!section) return () => {}
+   To add a section: copy one { ... } block and paste it below.
+   To remove one: delete the whole { ... } block.
+   ────────────────────────────────────────────────────────────────── */
 
-  const rect = section.getBoundingClientRect()
-  const isInViewport = rect.top < window.innerHeight && rect.bottom > 0
-  if (isInViewport) {
-    setVisible(true)
-    return () => {}
-  }
+const project: Project = {
+  title: "The Mood Mosaic",
+  client: "Personal Project",
+  year: "2025",
+  description:
+    "Kora wanted a neighbourhood coffee bar with a brand as easy-going as its regulars, from the awning to the iced-coffee cups.",
+  scope: ["Brand Identity", "Packaging", "Merchandise"],
+  liveUrl: "https://example.com", // delete this line to hide the "View Live Site" link
 
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        setVisible(true)
-        observer.disconnect()
-      }
+  blocks: [
+    /* ── Block 1: two images, no text ── */
+    {
+      layout: "two",
+      media: [
+        "/mood-mosaic/vintage-desktop.png",
+        "/mood-mosaic/webapp.png",
+      ],
     },
-    { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-  )
 
-  observer.observe(section)
-  return () => observer.disconnect()
+    /* ── Block 2: heading + text + two images ── */
+    {
+      layout: "two",
+      heading: "Videos sit in a block like images.",
+      text: "Turn on Show Video in a Media row, upload an MP4 or paste a hosted link in Video URL, and set the Image as its poster. **The poster shows until the video starts.**",
+      media: [
+        "/mood-mosaic/vintage-desktop-oak-desk.png",
+        "/mood-mosaic/tablet.png",
+      ],
+    },
+
+    /* ── Block 3: heading + text + one wide image ── */
+ 
+
+    /* ── Block 4: two images, no text ── */
+
+    /* ── Block 5: heading + text + one wide image ── */
+    {
+      layout: "full",
+      heading: "Mix layouts down the page.",
+      text: "Each block picks its own Layout: Full Width, 2 Columns or 3 Columns. **Alternate them to pace a case study, wide shots first and details after.**",
+      media: [
+        "/mood-mosaic/monitor.png",
+      ],
+    },
+
+    /* ── Block 6: mobile screenshots, three portrait images ── */
+    {
+      layout: "three",
+      ratio: "portrait",
+      media: [
+        "/mood-mosaic/art1.png",
+        "/mood-mosaic/art2.png",
+        "/mood-mosaic/art4.png",
+      ],
+    },
+  ],
+};
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║            ⛔  YOU DON'T NEED TO TOUCH ANYTHING BELOW             ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+const font = Inter_Tight({ subsets: ["latin"], weight: ["400", "500", "600"] });
+
+/* ---------- types ---------- */
+type MediaItem = string | { src: string; alt?: string; poster?: string };
+
+type Block = {
+  layout: "full" | "two" | "three";
+  ratio?: "portrait" | "landscape" | "square" | "wide";
+  heading?: string;
+  text?: string;
+  media: MediaItem[];
+};
+
+type Project = {
+  title: string;
+  client: string;
+  year: string;
+  description: string;
+  scope: string[];
+  liveUrl?: string;
+  blocks: Block[];
+};
+
+/* ---------- lookups ---------- */
+const RATIO = {
+  portrait: "aspect-[3/4]",
+  landscape: "aspect-[16/10]",
+  square: "aspect-square",
+  wide: "aspect-video",
+} as const;
+
+const GRID = {
+  full: "grid-cols-1",
+  two: "grid-cols-1 min-[480px]:grid-cols-2",
+  three: "grid-cols-1 min-[480px]:grid-cols-3",
+} as const;
+
+/* Text column: narrower than the media, centred */
+const COLUMN = "mx-auto w-full sm:w-[72%] md:w-[62%] md:max-w-[820px]";
+
+/* ---------- small pieces ---------- */
+function Emphasis({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("**").map((part, i) =>
+        i % 2 === 1 ? (
+          <strong key={i} className="font-semibold text-black">
+            {part}
+          </strong>
+        ) : (
+          <Fragment key={i}>{part}</Fragment>
+        )
+      )}
+    </>
+  );
 }
 
-export default function MoodMosaicPage() {
-  const [headerVisible, setHeaderVisible] = useState(false)
-  const [detailsVisible, setDetailsVisible] = useState(false)
-  const [galleryVisible, setGalleryVisible] = useState(false)
-  const headerRef = useRef<HTMLElement>(null)
-  const detailsRef = useRef<HTMLElement>(null)
-  const galleryRef = useRef<HTMLElement>(null)
+/* Video: shows its poster, plays muted on a loop while on screen, pauses when scrolled past */
+function VideoTile({ src, poster, alt }: { src: string; poster?: string; alt: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
 
-  useEffect(() => createObserver(headerRef, setHeaderVisible), [])
-  useEffect(() => createObserver(detailsRef, setDetailsVisible), [])
-  useEffect(() => createObserver(galleryRef, setGalleryVisible), [])
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) el.play().catch(() => {});
+        else el.pause();
+      },
+      { threshold: 0.35 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <main className="min-h-screen bg-background px-6 pb-12 text-foreground">
-      <section ref={headerRef} data-visible={headerVisible ? 'true' : 'false'} className="work-entrance mx-auto flex max-w-[760px] flex-col items-center pt-5 text-center sm:pt-7">
-        <p className="text-[15px] font-medium leading-none tracking-[-0.04em] text-muted-foreground">{projectConfig.type}</p>
-        <h1 className="mt-10 font-sans text-[clamp(2.5rem,5.5vw,4.5rem)] font-black leading-[0.82] tracking-[-0.105em]">{projectConfig.name}</h1>
-        <p className="mt-10 max-w-[570px] text-[clamp(1.35rem,2.35vw,1.8rem)] font-semibold leading-[1.22] tracking-[-0.045em]">{projectConfig.description}</p>
-        <a href="https://www.figma.com/design/zNTvBuWxDsTm3CpKtQm3It/The-Mood-Mosaic?node-id=0-1&m=dev&t=AvYq51vlFqMQ5nYl-1" target="_blank" rel="noopener noreferrer" className="mt-7 rounded-[2px] bg-primary px-4 py-2 text-[16px] font-semibold leading-none text-primary-foreground transition-transform hover:scale-105">Live Project</a>
-        <div className="mt-[60px] aspect-[1.48] w-full overflow-hidden rounded-[9px] bg-muted">
-          <img src={heroImage} alt={`${projectConfig.name} project placeholder`} className="h-full w-full object-cover" />
-        </div>
-      </section>
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      aria-label={alt}
+      muted
+      loop
+      playsInline
+      preload="none"
+      className="h-full w-full object-cover"
+    />
+  );
+}
 
-      <section ref={detailsRef} data-visible={detailsVisible ? 'true' : 'false'} className="work-entrance mx-auto mt-[150px] max-w-[710px] pb-24" aria-label="Project details">
-        <div className="space-y-[58px]">
-          <article>
-            <h2 className="text-[26px] font-bold leading-none tracking-[-0.05em]">Overview</h2>
-            <p className="mt-7 text-[18px] leading-[1.38] tracking-[-0.02em] text-muted-foreground">{overview}</p>
-          </article>
-          <article>
-            <h2 className="text-[26px] font-bold leading-none tracking-[-0.05em]">Challenge</h2>
-            <p className="mt-7 text-[18px] leading-[1.38] tracking-[-0.02em] text-muted-foreground">{challenge}</p>
-          </article>
-          <article>
-            <h2 className="text-[26px] font-bold leading-none tracking-[-0.05em]">Solution</h2>
-            <p className="mt-7 text-[18px] leading-[1.38] tracking-[-0.02em] text-muted-foreground">{solution}</p>
-          </article>
-        </div>
-      </section>
+function Tile({ item, ratio, alt }: { item: MediaItem; ratio: keyof typeof RATIO; alt: string }) {
+  const m = typeof item === "string" ? { src: item } : item;
+  const label = m.alt ?? alt;
+  const isVideo = /\.(mp4|webm|mov)(\?.*)?$/i.test(m.src);
 
-      <section ref={galleryRef} data-visible={galleryVisible ? 'true' : 'false'} className="work-entrance mx-auto mt-[150px] max-w-[710px] pb-24" aria-label="Project gallery">
-        <div className="flex flex-col gap-[58px]">
-          {detailImages.map((image, index) => (
-            <div key={image} className="aspect-[1.48] overflow-hidden rounded-[9px]">
-              <img src={image} alt={`${projectConfig.name} project image ${index + 1}`} className="h-full w-full object-contain" />
-            </div>
-          ))}
-        </div>
-      </section>
+  return (
+    <div className={`${RATIO[ratio]} w-full overflow-hidden rounded-[clamp(10px,1.6vw,22px)] bg-[#e9e9e9]`}>
+      {isVideo ? (
+        <VideoTile src={m.src} poster={m.poster} alt={label} />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={m.src} alt={label} loading="lazy" draggable={false} className="h-full w-full object-cover" />
+      )}
+    </div>
+  );
+}
+
+/* ---------- page ---------- */
+export default function MoodMosaicPage({ children }: { children?: React.ReactNode }) {
+  return (
+    <main className={`${font.className} min-h-screen w-full bg-[#fff] text-black`}>
+      <div className="mx-auto w-full max-w-[1440px] border-x border-black/10 2xl:max-w-[1680px]">
+        {/* ================= HEADER ================= */}
+        <header className="border-b border-black/10 px-[clamp(12px,3.5vw,48px)] pb-[clamp(1.75rem,3.5vw,3rem)] pt-[clamp(6.5rem,16vw,10rem)]">
+          <div className={COLUMN}>
+            <h1 className="text-balance break-words text-[clamp(1.875rem,1.2rem+2.4vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.045em]">
+              {project.title}
+            </h1>
+
+            <p className="mt-4 flex gap-4 text-[clamp(0.8125rem,0.75rem+0.2vw,1rem)] leading-none">
+              <span>
+                <span className="mr-1.5 font-medium text-[#888]">Client</span>
+                <span className="font-semibold">{project.client}</span>
+              </span>
+              <span>
+                <span className="mr-1.5 font-medium text-[#888]">Year</span>
+                <span className="font-semibold">{project.year}</span>
+              </span>
+            </p>
+
+            <p className="mt-5 max-w-[58ch] text-[clamp(0.9375rem,0.85rem+0.3vw,1.125rem)] font-medium leading-snug tracking-[-0.01em] text-black/85">
+              {project.description}
+            </p>
+
+            <p className="mt-6 text-[clamp(0.75rem,0.7rem+0.15vw,0.875rem)] font-medium text-[#777]">
+              Scope of Work
+            </p>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {project.scope.map((s) => (
+                <li
+                  key={s}
+                  className="rounded-full border border-[#c6d4ea] bg-white px-3.5 py-1.5 text-[clamp(0.75rem,0.7rem+0.15vw,0.875rem)] font-medium leading-tight text-black/80"
+                >
+                  {s}
+                </li>
+              ))}
+            </ul>
+
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-6 inline-flex items-center gap-1.5 text-[clamp(0.9375rem,0.85rem+0.3vw,1.125rem)] font-medium tracking-[-0.01em] transition-opacity hover:opacity-60"
+              >
+                View Live Site
+                <svg
+                  width="11"
+                  height="11"
+                  viewBox="0 0 10 10"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-px"
+                  aria-hidden="true"
+                >
+                  <path d="M2 8 8 2M3.5 2H8v4.5" />
+                </svg>
+              </a>
+            )}
+          </div>
+        </header>
+
+        {/* ================= MEDIA BLOCKS ================= */}
+        <section
+          aria-label="Project media"
+          className="px-[clamp(12px,3.5vw,48px)] pb-[clamp(1.75rem,4vw,3.5rem)] pt-[clamp(1.5rem,3.5vw,3rem)]"
+        >
+          {project.blocks.map((b, i) => {
+            const ratio = b.ratio ?? (b.layout === "full" ? "wide" : "landscape");
+            const hasCopy = !!(b.heading || b.text);
+            return (
+              <div
+                key={i}
+                className={
+                  i === 0
+                    ? ""
+                    : hasCopy
+                    ? "mt-[clamp(1.75rem,4.5vw,4rem)]"
+                    : "mt-[clamp(6px,0.9vw,12px)]"
+                }
+              >
+                {hasCopy && (
+                  <div className={`${COLUMN} mb-[clamp(1.25rem,3.5vw,3rem)]`}>
+                    {b.heading && (
+                      <h2 className="text-balance text-[clamp(1.25rem,1rem+1.2vw,2.25rem)] font-medium leading-[1.1] tracking-[-0.04em]">
+                        {b.heading}
+                      </h2>
+                    )}
+                    {b.text && (
+                      <p className="mt-2 text-[clamp(0.875rem,0.8rem+0.3vw,1.0625rem)] font-medium leading-snug tracking-[-0.005em] text-black/80">
+                        <Emphasis text={b.text} />
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                <div className={`grid gap-[clamp(6px,0.9vw,12px)] ${GRID[b.layout]}`}>
+                  {b.media.map((m, mi) => (
+                    <Tile
+                      key={mi}
+                      item={m}
+                      ratio={ratio}
+                      alt={`${project.title} — image ${i + 1}.${mi + 1}`}
+                    />
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </section>
+
+        {/* Divider under the media. Anything you pass as children (testimonial, more projects, etc.) renders below it */}
+        <div className="border-t border-black/10">{children}</div>
+      </div>
     </main>
-  )
+  );
 }

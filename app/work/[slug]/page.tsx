@@ -48,9 +48,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <main className="min-h-screen bg-background px-6 pb-12 text-foreground">
       <section className="mx-auto flex max-w-[760px] flex-col items-center pt-5 text-center sm:pt-7">
-        <p className="text-[15px] font-medium leading-none tracking-[-0.04em] text-muted-foreground">{project.type}</p>
-        <h1 className="mt-10 font-sans text-[clamp(5rem,11vw,9rem)] font-black leading-[0.82] tracking-[-0.105em]">{project.name}</h1>
-        <p className="mt-10 max-w-[570px] text-[clamp(1.35rem,2.35vw,1.8rem)] font-semibold leading-[1.22] tracking-[-0.045em]">{project.description}</p>
+        <p className="text-[15px] font-medium leading-snug tracking-[-0.01em] text-black/50">{project.type}</p>
+        <h1 className="mt-10 text-[clamp(5rem,11vw,9rem)] font-medium leading-[1.02] tracking-[-0.05em]">{project.name}</h1>
+        <p className="mt-10 max-w-[570px] text-[clamp(1.35rem,2.35vw,1.8rem)] font-medium leading-snug tracking-[-0.01em] text-black/50">{project.description}</p>
         <a href="/" target="_blank" rel="noopener noreferrer" className="mt-7 rounded-[2px] bg-primary px-4 py-2 text-[16px] font-semibold leading-none text-primary-foreground transition-transform hover:scale-105">Live Project</a>
         <div className="mt-[60px] aspect-[1.48] w-full overflow-hidden rounded-[9px] bg-muted">
           <img src={project.heroImage} alt={`${project.name} project placeholder`} className="h-full w-full object-cover" />
@@ -60,20 +60,20 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <section className="mx-auto mt-[150px] max-w-[710px] pb-24" aria-label="Project details">
         <div className="space-y-[58px]">
           <article>
-            <h2 className="text-[26px] font-bold leading-none tracking-[-0.05em]">Overview</h2>
-            <p className="mt-7 text-[18px] leading-[1.38] tracking-[-0.02em] text-muted-foreground">
+            <h2 className="text-[26px] font-medium leading-[1.02] tracking-[-0.05em]">Overview</h2>
+            <p className="mt-7 text-[18px] font-medium leading-snug tracking-[-0.01em] text-black/50">
               The goal of {project.name} was to create a clean, modern portfolio template for creatives who want to present their work with clarity and personality. The layout focuses on strong project imagery, simple navigation, and flexible sections that make it easy to showcase selected work, personal information, and contact details.
             </p>
           </article>
           <article>
-            <h2 className="text-[26px] font-bold leading-none tracking-[-0.05em]">Challenge</h2>
-            <p className="mt-7 text-[18px] leading-[1.38] tracking-[-0.02em] text-muted-foreground">
+            <h2 className="text-[26px] font-medium leading-[1.02] tracking-[-0.05em]">Challenge</h2>
+            <p className="mt-7 text-[18px] font-medium leading-snug tracking-[-0.01em] text-black/50">
               Personal portfolios often become either too minimal to feel distinctive or too complex to maintain. The challenge was creating a structure that feels polished and expressive while staying simple, responsive, and easy to customize for different creative disciplines.
             </p>
           </article>
           <article>
-            <h2 className="text-[26px] font-bold leading-none tracking-[-0.05em]">Solution</h2>
-            <p className="mt-7 text-[18px] leading-[1.38] tracking-[-0.02em] text-muted-foreground">
+            <h2 className="text-[26px] font-medium leading-[1.02] tracking-[-0.05em]">Solution</h2>
+            <p className="mt-7 text-[18px] font-medium leading-snug tracking-[-0.01em] text-black/50">
               We built {project.name} around a flexible Framer system with reusable project components, clear visual hierarchy, and responsive layouts. The result is a lightweight portfolio template that adapts easily to different types of work while keeping the overall experience refined, consistent, and easy to navigate.
             </p>
           </article>

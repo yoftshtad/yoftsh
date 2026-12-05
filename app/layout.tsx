@@ -1,12 +1,12 @@
 import { Analytics } from '@vercel/analytics/next'
-import { Geist } from 'next/font/google'
+import { Inter_Tight } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { SmoothScroll } from '@/components/smooth-scroll'
 import './globals.css'
 
-const geist = Geist({ subsets: ['latin'] })
+const inter = Inter_Tight({ subsets: ['latin'], weight: ['400', '500', '600'] })
 
 export const metadata: Metadata = {
   title: 'Yoftahe — Digital Designer',
@@ -46,7 +46,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-white">
-      <body className={`${geist.className} antialiased`}>
+      <body className={`${inter.className} antialiased bg-white`}>
         <SmoothScroll />
         <SiteHeader />
         {children}
