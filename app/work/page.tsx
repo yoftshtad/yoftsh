@@ -9,8 +9,9 @@ import { projectConfig as noirStudioConfig } from './noir-studio/page'
 import { projectConfig as gameBrowserConfig} from './game-browser/page'
 import { projectConfig as cadenceConfig} from './cadence/page'
 import { projectConfig as iqsConfig} from './iqs/page'
+import { projectConfig as nuvioConfig} from './nuvio/page'
 
-const projects = [luxTransporterConfig, stJohnConfig, iqsConfig, moodMosaicConfig, noirStudioConfig, cadenceConfig, gameBrowserConfig]
+const projects = [luxTransporterConfig, stJohnConfig, nuvioConfig, iqsConfig, moodMosaicConfig, noirStudioConfig, cadenceConfig, gameBrowserConfig]
 
 const rows = [
   projects.slice(0, 2),

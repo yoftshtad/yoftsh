@@ -12,38 +12,7 @@ export const projectConfig: ProjectConfig = {
   description: 'A focused interface system for presenting culture, stories and selected work with clarity.',
 }
 
-/* ╔══════════════════════════════════════════════════════════════════╗
-   ║                     ✏️  EDIT YOUR CONTENT HERE                    ║
-   ╚══════════════════════════════════════════════════════════════════╝
 
-   HOW TO USE
-   ─────────────────────────────────────────────────────────────────
-   • Images:  put files in  /public/cadence/  and write the path
-              like "/cadence/01.png"  (a full https:// link works too).
-              Just replace the Unsplash links below.
-   • Videos:  use a .mp4 or .webm path. The page detects it by itself.
-              To set a poster image use:
-              { src: "/cadence/demo.mp4", poster: "/cadence/demo.png" }
-   • Alt text (optional):  { src: "/cadence/01.png", alt: "Homepage" }
-   • Bold text:  wrap words in **double asterisks** inside `text`.
-   • Heading / text are optional. Leave them out and the block shows
-     only images.
-
-   LAYOUT  (how many images sit side by side)
-     "full"  → 1 image across
-     "two"   → 2 images across
-     "three" → 3 images across
-     (all of them stack in one column on phones)
-
-   RATIO  (shape of each image, optional)
-     "landscape" → 16:10  (default for "two" / "three")  ← website shots
-     "wide"      → 16:9   (default for "full")
-     "portrait"  → 3:4    ← mobile screenshots
-     "square"    → 1:1
-
-   To add a section: copy one { ... } block and paste it below.
-   To remove one: delete the whole { ... } block.
-   ────────────────────────────────────────────────────────────────── */
 
 const project: Project = {
   title: "The Mood Mosaic",
