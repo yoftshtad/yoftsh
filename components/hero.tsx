@@ -9,55 +9,50 @@ gsap.registerPlugin(useGSAP);
 
 const font = Inter_Tight({ subsets: ["latin"], weight: ["400", "500", "600"] });
 
-/* Swap these for screenshots of your web hero sections (e.g. "/hero-1.png") */
+/* Swap these for screenshots of your web hero sections */
 const CARDS = [
-  {
-    src: "/hero-images/Mood-mosaic.png",
-    alt: "Mountain valley at sunrise",
-  },
-  {
-    src: "/hero-images/cadence.png",
-    alt: "Starry night over snowy mountains",
-  },
-  {
-    src: "/hero-images/subflow.png",
-    alt: "Foggy forest at dawn",
-  },
+  { src: "/hero-images/Mood-mosaic.png", alt: "Mood Mosaic website hero" },
+  { src: "/hero-images/cadence.png", alt: "Cadence website hero" },
+  { src: "/hero-images/subflow.png", alt: "Subflow website hero" },
 ];
 
-/* Final fan layout: [x offset (× card width), y offset (px), rotation (deg)] */
+/* Final fan layout: x in card-widths, y in px (at a 600px card), rotation in deg */
 const LAYOUT = [
   { x: -0.8, y: 90, r: -9 },
   { x: 0, y: 0, r: 0 },
   { x: 0.8, y: 90, r: 9 },
 ];
 
-/* Heading broken into lines of words: [text, tone] */
 const ROTATE_WORDS = ["design", "build", "deploy"];
 
-const LINES = [
+/* Heading broken into lines of words: [text, tone] */
+const LINES: [string, "b" | "g"][][] = [
   [["I", "b"], ["don't", "g"], ["just", "g"], ["imagine.", "g"]],
   [["I", "b"], ["__ROTATE__", "b"]],
 ];
 
 export default function Hero() {
-  const root = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLElement>(null);
 
   const { contextSafe } = useGSAP(
     () => {
-      const outers = gsap.utils.toArray(".card-outer");
-      const inners = gsap.utils.toArray(".card-inner");
-      const words = gsap.utils.toArray(".word");
+      const outers = gsap.utils.toArray<HTMLElement>(".card-outer");
+      const inners = gsap.utils.toArray<HTMLElement>(".card-inner");
+      const words = gsap.utils.toArray<HTMLElement>(".word");
 
+      /* Positions the fan. Everything scales with the card's actual rendered width,
+         so it works on any screen size. */
       const place = () => {
-        const w = (outers[0] as HTMLElement).offsetWidth;
-        const spread = window.innerWidth < 640 ? 0.58 : 1;
+        const w = outers[0].offsetWidth;
+        const vw = window.innerWidth;
+        const spread = vw < 640 ? 0.6 : vw < 1024 ? 0.85 : 1;
+        const rotScale = vw < 640 ? 0.8 : 1;
         outers.forEach((el, i) =>
-          gsap.set(el as HTMLElement, {
+          gsap.set(el, {
             xPercent: -50,
             x: LAYOUT[i].x * w * spread,
-            y: LAYOUT[i].y,
-            rotation: LAYOUT[i].r,
+            y: LAYOUT[i].y * (w / 600),
+            rotation: LAYOUT[i].r * rotScale,
             transformOrigin: "50% 100%",
           })
         );
@@ -71,13 +66,18 @@ export default function Hero() {
         /* ---------- Intro timeline ---------- */
         const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
-        tl.from(words, {
-          yPercent: 115,
-          opacity: 0,
-          filter: "blur(14px)",
-          duration: 1.1,
-          stagger: 0.07,
-        })
+        tl.from(".hero-badge", { y: 14, opacity: 0, duration: 0.8 })
+          .from(
+            words,
+            {
+              yPercent: 115,
+              opacity: 0,
+              filter: "blur(14px)",
+              duration: 1.1,
+              stagger: 0.07,
+            },
+            "-=0.5"
+          )
           .from(".hero-sub", { y: 18, opacity: 0, duration: 0.9 }, "-=0.7")
           .from(
             ".hero-cta",
@@ -88,7 +88,7 @@ export default function Hero() {
             outers,
             {
               x: 0,
-              y: 340,
+              y: () => outers[0].offsetWidth * 0.6,
               rotation: 0,
               scale: 0.8,
               opacity: 0,
@@ -107,8 +107,8 @@ export default function Hero() {
         /* ---------- Endless gentle float (starts after the intro) ---------- */
         tl.add(() => {
           inners.forEach((el, i) => {
-            gsap.to(el as HTMLElement, {
-              y: -12 - i * 3,
+            gsap.to(el, {
+              y: -10 - i * 3,
               duration: 3 + i * 0.5,
               ease: "sine.inOut",
               yoyo: true,
@@ -121,21 +121,14 @@ export default function Hero() {
         if (window.matchMedia("(pointer: fine)").matches) {
           const depth = [-5, 7, -5];
           const quick = inners.map((el) =>
-            gsap.quickTo(el as HTMLElement, "xPercent", {
-              duration: 0.9,
-              ease: "power3.out",
-            })
+            gsap.quickTo(el, "xPercent", { duration: 0.9, ease: "power3.out" })
           );
           const quickRot = inners.map((el) =>
-            gsap.quickTo(el as HTMLElement, "rotation", {
-              duration: 1.1,
-              ease: "power3.out",
-            })
+            gsap.quickTo(el, "rotation", { duration: 1.1, ease: "power3.out" })
           );
 
           const onMove = (e: PointerEvent) => {
             const nx = e.clientX / window.innerWidth - 0.5;
-            quick.forEach((q) => q(nx * depth[0]));
             quick.forEach((q, i) => q(nx * depth[i]));
             quickRot.forEach((q, i) => q(nx * (i === 1 ? 2 : -1.5)));
           };
@@ -147,31 +140,39 @@ export default function Hero() {
         }
       });
 
-      return () => window.removeEventListener("resize", place);
+      return () => {
+        window.removeEventListener("resize", place);
+        mm.revert();
+      };
     },
     { scope: root }
   );
 
   /* ---------- Card hover ---------- */
-  const hoverIn = contextSafe((e: React.MouseEvent) => {
+  const hoverIn = contextSafe((e: React.MouseEvent<HTMLDivElement>) => {
     gsap.to(e.currentTarget, { scale: 1.05, duration: 0.6, ease: "power3.out" });
-    gsap.to(e.currentTarget.parentElement, { zIndex: 40, duration: 0 });
+    gsap.set(e.currentTarget.parentElement, { zIndex: 40 });
   });
-  const hoverOut = contextSafe((e: React.MouseEvent) => {
+  const hoverOut = contextSafe((e: React.MouseEvent<HTMLDivElement>) => {
     gsap.to(e.currentTarget, { scale: 1, duration: 0.7, ease: "power3.out" });
-    gsap.to(e.currentTarget.parentElement, { clearProps: "zIndex", duration: 0 });
+    gsap.set(e.currentTarget.parentElement, { clearProps: "zIndex" });
   });
 
   return (
     <section
       ref={root}
-      className={`${font.className} relative h-screen min-h-[65vh] w-full overflow-hidden bg-[#fff] text-black`}
+      className={`${font.className}
+        relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-white text-black
+        [--card-w:min(76vw,380px)]
+        sm:[--card-w:min(62vw,560px)]
+        lg:[--card-w:min(50vw,700px)]
+        2xl:[--card-w:min(44vw,860px)]`}
     >
       {/* ---------- Copy ---------- */}
-      <div className="relative z-10 mx-auto flex max-w-[90vw] flex-col items-center px-6 pt-40 text-center md:pt-35">
-         <a
+      <div className="relative z-20 mx-auto flex w-full max-w-[1100px] flex-col items-center px-5 pt-[clamp(5rem,13vh,9rem)] text-center">
+        <a
           href="#contact"
-          className="mt-6 inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-[#f4f4f4] px-6 py-[9px] text-[0.75vw] font-semibold tracking-[-0.02em] text-black shadow-[0_4px_10px_rgba(0,0,0,0.12)] transition-shadow hover:shadow-[0_2px_6px_rgba(0,0,0,0.12)]"
+          className="hero-badge inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-[#f4f4f4] px-4 py-2 text-[clamp(0.75rem,0.7rem+0.2vw,0.9rem)] font-semibold tracking-[-0.02em] text-black shadow-[0_4px_10px_rgba(0,0,0,0.12)] transition-shadow hover:shadow-[0_2px_6px_rgba(0,0,0,0.12)]"
         >
           <span
             className="h-2 w-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]"
@@ -179,7 +180,8 @@ export default function Hero() {
           />
           Available
         </a>
-        <h1 className="text-[2vw] font-medium leading-[1.02] tracking-[-0.05em] sm:text-[2.75vw] md:text-[3.5vw]">
+
+        <h1 className="mt-6 text-balance text-[clamp(2.25rem,1rem+4vw,5.5rem)] font-medium leading-[1.02] tracking-[-0.05em]">
           {LINES.map((line, li) => (
             <span key={li} className="block">
               {line.map(([text, tone], wi) => (
@@ -202,15 +204,14 @@ export default function Hero() {
           ))}
         </h1>
 
-        <p className="hero-sub mt-5 max-w-[60vw] mx-auto text-[0.75vw] font-medium tracking-[-0.01em] text-black/50 md:text-[0.8vw] md:max-w-[30vw]">
-         I'm Yoftahe Tadele, a digital designer creating refined websites and digital experiences with clarity, purpose and character.
+        <p className="hero-sub mx-auto mt-5 max-w-[34ch] text-[clamp(0.9rem,0.8rem+0.35vw,1.2rem)] font-medium leading-snug tracking-[-0.01em] text-black/50 sm:max-w-[44ch]">
+          I'm Yoftahe Tadele, a digital designer creating refined websites and digital
+          experiences with clarity, purpose and character.
         </p>
-
-      
 
         <a
           href="#work"
-          className="hero-cta group mt-7 inline-flex items-center gap-3 rounded-full bg-black px-6 py-3 text-[0.75vw] font-semibold text-white shadow-[0_10px_24px_rgba(0,0,0,0.25)] transition-transform hover:scale-[1.03]"
+          className="hero-cta group mt-7 inline-flex items-center gap-3 rounded-full bg-black px-6 py-3 text-[clamp(0.85rem,0.8rem+0.2vw,1rem)] font-semibold text-white shadow-[0_10px_24px_rgba(0,0,0,0.25)] transition-transform hover:scale-[1.03]"
         >
           View All Collections
           <svg
@@ -230,12 +231,14 @@ export default function Hero() {
         </a>
       </div>
 
-      {/* ---------- Cards ---------- */}
-      <div className="absolute inset-x-0 bottom-[-5%] z-10 h-[48%]">
+      {/* ---------- Cards ----------
+          This block sits BELOW the copy in normal flow (never overlapping it).
+          Its minimum height is based on the card width, so the cards always fit. */}
+      <div className="relative z-10 mt-10 min-h-[calc(var(--card-w)*0.68)] flex-1">
         {CARDS.map((c, i) => (
           <div
             key={c.alt}
-            className="card-outer absolute bottom-0 left-1/2 w-[82vw] sm:w-[60vw] lg:w-[min(51vw,680px)]"
+            className="card-outer absolute bottom-[calc(var(--card-w)*-0.16)] left-1/2 w-[var(--card-w)]"
             style={{ zIndex: i === 1 ? 30 : 20 }}
           >
             <div
@@ -243,6 +246,7 @@ export default function Hero() {
               onMouseEnter={hoverIn}
               onMouseLeave={hoverOut}
             >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={c.src}
                 alt={c.alt}
@@ -255,12 +259,12 @@ export default function Hero() {
       </div>
 
       {/* soft fade at the bottom edge */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40 h-24 bg-gradient-to-t from-[#f3f3f3]/90 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40 h-16 bg-gradient-to-t from-white/90 to-transparent" />
     </section>
   );
 }
 
-/* ---------- rotating word with blur transition (button-styled) ---------- */
+/* ---------- rotating word with blur transition ---------- */
 function RotatingWord() {
   const [index, setIndex] = useState(0);
 
@@ -272,13 +276,16 @@ function RotatingWord() {
   }, []);
 
   return (
-    <span className="relative inline-block h-[1em] w-[5em] align-top px-2.5 py-0.5 rounded bg-accent text-accent-foreground" style={{ transform: "translateY(8px)" }}>
+    <span
+      className="relative inline-block h-[1em] w-[4.6em] rounded bg-accent px-[0.25em] py-[0.02em] align-top text-accent-foreground"
+      style={{ transform: "translateY(0.08em)" }}
+    >
       {ROTATE_WORDS.map((w, i) => {
         const active = i === index;
         return (
           <span
             key={w}
-            className="absolute left-0 top-0 transition-all duration-700 ease-out"
+            className="absolute left-[0.25em] top-0 transition-all duration-700 ease-out"
             style={{
               opacity: active ? 1 : 0,
               filter: active ? "blur(0px)" : "blur(8px)",
