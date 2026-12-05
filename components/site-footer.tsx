@@ -204,10 +204,10 @@ export function SiteFooter() {
       </div>
 
       {/* ---------- Floating contact pill ---------- */}
-      <div className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full border border-white/40 bg-gradient-to-r from-[#bdbdbd]/90 to-[#8f8f8f]/70 py-2 pl-6 pr-2 shadow-[0_8px_30px_rgba(0,0,0,0.45)] backdrop-blur-md">
+      <div className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 min-w-[260px] rounded-full border border-white/40 bg-gradient-to-r from-[#bdbdbd]/90 to-[#8f8f8f]/70 py-2 pl-6 pr-2 shadow-[0_8px_30px_rgba(0,0,0,0.45)] backdrop-blur-md">
         <div className="leading-tight">
           <p className="text-[14px] font-semibold tracking-[-0.02em] text-black">Speak to me</p>
-          <p className="text-[12px] font-medium text-black/55">Email or book a call</p>
+          <p className="hidden sm:block text-[12px] font-medium text-black/55">Email or book a call</p>
         </div>
         <div className="flex items-center gap-2">
           <a
