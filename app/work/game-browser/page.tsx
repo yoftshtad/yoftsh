@@ -1,107 +1,295 @@
-'use client'
+"use client";
 
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef } from "react";
+import { Inter_Tight } from "next/font/google";
 import { ProjectConfig } from '../project-types'
 
 export const projectConfig: ProjectConfig = {
   slug: 'game-browser',
-  name: 'Game Browser',
-  type: 'Figma design/Prototype',
+  name: 'Game-Browser',
+  type: 'Digital Experience',
   thumbnail: '/cod/thumbnail.png',
   description: 'A mobile game discovery app for exploring and finding new games.',
+
 }
 
-const heroImage = '/cod/hero.png'
-const detailImages = [
-  '/cod/mock1.png',
-  '/cod/mock2.png',
-  '/cod/mock3.png',
-  '/cod/last_mockup.png'
-  
-  
-]
 
-const overview = `Game Browser is a mobile game discovery app designed for people who enjoy exploring new games and finding something worth playing. The app brings game discovery into one engaging experience, allowing users to browse different titles, explore game details, and discover games based on their interests.`
+const project: Project = {
+  title: "Game-Browser",
+  client: "Kora",
+  year: "2024",
+  description:
+    "Kora wanted a neighbourhood coffee bar with a brand as easy-going as its regulars, from the awning to the iced-coffee cups.",
+  scope: ["Brand Identity", "Packaging", "Merchandise"],
+  liveUrl: "https://example.com", // delete this line to hide the "View Live Site" link
 
-const challenge = `With thousands of games available across different platforms and genres, discovering a new game can quickly become overwhelming. Users often have to jump between different websites and platforms to compare games, look through screenshots, check information, and decide what is actually worth their time. The challenge was to create a browsing experience that makes discovering games feel simple, enjoyable, and visually engaging rather than like searching through a database.`
-
-const solution = `I designed a mobile-first experience centered around visual discovery and effortless browsing. Games are presented through a structured interface that makes important information easy to find while still giving the experience a strong visual identity. Clear navigation, organized categories, game previews, and detailed game pages allow users to move naturally from discovering a title to learning more about it, creating a smoother and more enjoyable way to explore games.`
-
-const createObserver = (ref: React.RefObject<HTMLElement | null>, setVisible: (v: boolean) => void) => {
-  const section = ref.current
-  if (!section) return () => {}
-
-  const rect = section.getBoundingClientRect()
-  const isInViewport = rect.top < window.innerHeight && rect.bottom > 0
-  if (isInViewport) {
-    setVisible(true)
-    return () => {}
-  }
-
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        setVisible(true)
-        observer.disconnect()
-      }
+  blocks: [
+    /* ── Block 1: two images, no text ── */
+    {
+      layout: "two",
+      media: [
+        "/cod/thumbnail.png",
+        "/cod/cod.png",
+      ],
     },
-    { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-  )
+    {
+      layout: "full",
+      heading: "Mix layouts down the page.",
+      text: "Each block picks its own Layout: Full Width, 2 Columns or 3 Columns. **Alternate them to pace a case study, wide shots first and details after.**",
+      media: [
+        "/cod/dual-screen.png",
+      ],
+    },
 
-  observer.observe(section)
-  return () => observer.disconnect()
+    /* ── Block 6: mobile screenshots, three portrait images ── */
+    {
+      layout: "three",
+      ratio: "portrait",
+      media: [
+        "/cod/home.png",
+        "/cod/library.png",
+        "/cod/setting.png",
+      ],
+    },
+
+    /* ── Block 2: heading + text + two images ── */
+    
+  ],
+};
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║            ⛔  YOU DON'T NEED TO TOUCH ANYTHING BELOW             ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+const font = Inter_Tight({ subsets: ["latin"], weight: ["400", "500", "600"] });
+
+/* ---------- types ---------- */
+type MediaItem = string | { src: string; alt?: string; poster?: string };
+
+type Block = {
+  layout: "full" | "two" | "three";
+  ratio?: "portrait" | "landscape" | "square" | "wide";
+  heading?: string;
+  text?: string;
+  media: MediaItem[];
+};
+
+type Project = {
+  title: string;
+  client: string;
+  year: string;
+  description: string;
+  scope: string[];
+  liveUrl?: string;
+  blocks: Block[];
+};
+
+/* ---------- lookups ---------- */
+const RATIO = {
+  portrait: "aspect-[3/4]",
+  landscape: "aspect-[16/10]",
+  square: "aspect-square",
+  wide: "aspect-video",
+} as const;
+
+const GRID = {
+  full: "grid-cols-1",
+  two: "grid-cols-1 min-[480px]:grid-cols-2",
+  three: "grid-cols-1 min-[480px]:grid-cols-3",
+} as const;
+
+/* Text column: narrower than the media, centred */
+const COLUMN = "mx-auto w-full sm:w-[72%] md:w-[62%] md:max-w-[820px]";
+
+/* ---------- small pieces ---------- */
+function Emphasis({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("**").map((part, i) =>
+        i % 2 === 1 ? (
+          <strong key={i} className="font-semibold text-black">
+            {part}
+          </strong>
+        ) : (
+          <Fragment key={i}>{part}</Fragment>
+        )
+      )}
+    </>
+  );
 }
 
-export default function GameBrowserPage() {
-  const [headerVisible, setHeaderVisible] = useState(false)
-  const [detailsVisible, setDetailsVisible] = useState(false)
-  const [galleryVisible, setGalleryVisible] = useState(false)
-  const headerRef = useRef<HTMLElement>(null)
-  const detailsRef = useRef<HTMLElement>(null)
-  const galleryRef = useRef<HTMLElement>(null)
+/* Video: shows its poster, plays muted on a loop while on screen, pauses when scrolled past */
+function VideoTile({ src, poster, alt }: { src: string; poster?: string; alt: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
 
-  useEffect(() => createObserver(headerRef, setHeaderVisible), [])
-  useEffect(() => createObserver(detailsRef, setDetailsVisible), [])
-  useEffect(() => createObserver(galleryRef, setGalleryVisible), [])
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) el.play().catch(() => {});
+        else el.pause();
+      },
+      { threshold: 0.35 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <main className="min-h-screen bg-background px-6 pb-12 text-foreground">
-      <section ref={headerRef} data-visible={headerVisible ? 'true' : 'false'} className="work-entrance mx-auto flex max-w-[760px] flex-col items-center pt-5 text-center sm:pt-7">
-        <p className="text-[15px] font-medium leading-snug tracking-[-0.01em] text-black/50">{projectConfig.type}</p>
-        <h1 className="mt-10 text-[clamp(2.5rem,5.5vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.05em]">{projectConfig.name}</h1>
-        <p className="mt-10 max-w-[570px] text-[clamp(1.35rem,2.35vw,1.8rem)] font-medium leading-snug tracking-[-0.01em] text-black/50">{projectConfig.description}</p>
-        <a href="https://www.figma.com/proto/nZoqqtVm85uTI9hoyzIiRB/Mobile-game-browser?node-id=4048-4&p=f&t=s306UZRRQCkmWqyO-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=4009%3A4" target="_blank" rel="noopener noreferrer" className="mt-7 rounded-[2px] bg-primary px-4 py-2 text-[16px] font-semibold leading-none text-primary-foreground transition-transform hover:scale-105">Live Project</a>
-        <div className="mt-[60px] aspect-[1.48] w-full overflow-hidden rounded-[9px] bg-muted">
-          <img src={heroImage} alt={`${projectConfig.name} project placeholder`} className="h-full w-full object-cover" />
-        </div>
-      </section>
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      aria-label={alt}
+      muted
+      loop
+      playsInline
+      preload="none"
+      className="h-full w-full object-cover"
+    />
+  );
+}
 
-      <section ref={detailsRef} data-visible={detailsVisible ? 'true' : 'false'} className="work-entrance mx-auto mt-[150px] max-w-[710px] pb-24" aria-label="Project details">
-        <div className="space-y-[58px]">
-          <article>
-            <h2 className="text-[26px] font-medium leading-[1.02] tracking-[-0.05em]">Overview</h2>
-            <p className="mt-7 text-[18px] font-medium leading-snug tracking-[-0.01em] text-black/50">{overview}</p>
-          </article>
-          <article>
-            <h2 className="text-[26px] font-medium leading-[1.02] tracking-[-0.05em]">Challenge</h2>
-            <p className="mt-7 text-[18px] font-medium leading-snug tracking-[-0.01em] text-black/50">{challenge}</p>
-          </article>
-          <article>
-            <h2 className="text-[26px] font-medium leading-[1.02] tracking-[-0.05em]">Solution</h2>
-            <p className="mt-7 text-[18px] font-medium leading-snug tracking-[-0.01em] text-black/50">{solution}</p>
-          </article>
-        </div>
-      </section>
+function Tile({ item, ratio, alt }: { item: MediaItem; ratio: keyof typeof RATIO; alt: string }) {
+  const m = typeof item === "string" ? { src: item } : item;
+  const label = m.alt ?? alt;
+  const isVideo = /\.(mp4|webm|mov)(\?.*)?$/i.test(m.src);
 
-      <section ref={galleryRef} data-visible={galleryVisible ? 'true' : 'false'} className="work-entrance mx-auto mt-[150px] max-w-[710px] pb-24" aria-label="Project gallery">
-        <div className="flex flex-col gap-[58px]">
-          {detailImages.map((image, index) => (
-            <div key={image} className="aspect-[1.48] overflow-hidden rounded-[9px]">
-              <img src={image} alt={`${projectConfig.name} project image ${index + 1}`} className="h-full w-full object-contain" />
-            </div>
-          ))}
-        </div>
-      </section>
+  return (
+    <div className={`${RATIO[ratio]} w-full overflow-hidden rounded-[clamp(10px,1.6vw,22px)] bg-[#e9e9e9]`}>
+      {isVideo ? (
+        <VideoTile src={m.src} poster={m.poster} alt={label} />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={m.src} alt={label} loading="lazy" draggable={false} className="h-full w-full object-cover" />
+      )}
+    </div>
+  );
+}
+
+/* ---------- page ---------- */
+export default function CadencePage({ children }: { children?: React.ReactNode }) {
+  return (
+    <main className={`${font.className} min-h-screen w-full bg-[#fafafa] text-black`}>
+      <div className="mx-auto w-full max-w-[1440px] border-x border-black/10 2xl:max-w-[1680px]">
+        {/* ================= HEADER ================= */}
+        <header className="border-b border-black/10 px-[clamp(12px,3.5vw,48px)] pb-[clamp(1.75rem,3.5vw,3rem)] pt-[clamp(6.5rem,16vw,10rem)]">
+          <div className={COLUMN}>
+            <h1 className="text-balance break-words text-[clamp(1.875rem,1.2rem+2.4vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.045em]">
+              {project.title}
+            </h1>
+
+            <p className="mt-4 flex gap-4 text-[clamp(0.8125rem,0.75rem+0.2vw,1rem)] leading-none">
+              <span>
+                <span className="mr-1.5 font-medium text-[#888]">Client</span>
+                <span className="font-semibold">{project.client}</span>
+              </span>
+              <span>
+                <span className="mr-1.5 font-medium text-[#888]">Year</span>
+                <span className="font-semibold">{project.year}</span>
+              </span>
+            </p>
+
+            <p className="mt-5 max-w-[58ch] text-[clamp(0.9375rem,0.85rem+0.3vw,1.125rem)] font-medium leading-snug tracking-[-0.01em] text-black/85">
+              {project.description}
+            </p>
+
+            <p className="mt-6 text-[clamp(0.75rem,0.7rem+0.15vw,0.875rem)] font-medium text-[#777]">
+              Scope of Work
+            </p>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {project.scope.map((s) => (
+                <li
+                  key={s}
+                  className="rounded-full border border-[#c6d4ea] bg-white px-3.5 py-1.5 text-[clamp(0.75rem,0.7rem+0.15vw,0.875rem)] font-medium leading-tight text-black/80"
+                >
+                  {s}
+                </li>
+              ))}
+            </ul>
+
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-6 inline-flex items-center gap-1.5 text-[clamp(0.9375rem,0.85rem+0.3vw,1.125rem)] font-medium tracking-[-0.01em] transition-opacity hover:opacity-60"
+              >
+                View Live Site
+                <svg
+                  width="11"
+                  height="11"
+                  viewBox="0 0 10 10"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-px"
+                  aria-hidden="true"
+                >
+                  <path d="M2 8 8 2M3.5 2H8v4.5" />
+                </svg>
+              </a>
+            )}
+          </div>
+        </header>
+
+        {/* ================= MEDIA BLOCKS ================= */}
+        <section
+          aria-label="Project media"
+          className="px-[clamp(12px,3.5vw,48px)] pb-[clamp(1.75rem,4vw,3.5rem)] pt-[clamp(1.5rem,3.5vw,3rem)]"
+        >
+          {project.blocks.map((b, i) => {
+            const ratio = b.ratio ?? (b.layout === "full" ? "wide" : "landscape");
+            const hasCopy = !!(b.heading || b.text);
+            return (
+              <div
+                key={i}
+                className={
+                  i === 0
+                    ? ""
+                    : hasCopy
+                    ? "mt-[clamp(1.75rem,4.5vw,4rem)]"
+                    : "mt-[clamp(6px,0.9vw,12px)]"
+                }
+              >
+                {hasCopy && (
+                  <div className={`${COLUMN} mb-[clamp(1.25rem,3.5vw,3rem)]`}>
+                    {b.heading && (
+                      <h2 className="text-balance text-[clamp(1.25rem,1rem+1.2vw,2.25rem)] font-medium leading-[1.1] tracking-[-0.04em]">
+                        {b.heading}
+                      </h2>
+                    )}
+                    {b.text && (
+                      <p className="mt-2 text-[clamp(0.875rem,0.8rem+0.3vw,1.0625rem)] font-medium leading-snug tracking-[-0.005em] text-black/80">
+                        <Emphasis text={b.text} />
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                <div className={`grid gap-[clamp(6px,0.9vw,12px)] ${GRID[b.layout]}`}>
+                  {b.media.map((m, mi) => (
+                    <Tile
+                      key={mi}
+                      item={m}
+                      ratio={ratio}
+                      alt={`${project.title} — image ${i + 1}.${mi + 1}`}
+                    />
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </section>
+
+        {/* Divider under the media. Anything you pass as children (testimonial, more projects, etc.) renders below it */}
+        <div className="border-t border-black/10">{children}</div>
+      </div>
     </main>
-  )
+  );
 }

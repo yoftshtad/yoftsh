@@ -8,7 +8,7 @@ export const projectConfig: ProjectConfig = {
   slug: 'lux-transporter',
   name: 'Lux-Transporter',
   type: 'Digital Experience',
-  thumbnail: '/Lux/hero.png',
+  thumbnail: '/Lux/ladning.png',
   description: 'A focused interface system for presenting culture, stories and selected work with clarity.',
 }
 
@@ -16,12 +16,12 @@ export const projectConfig: ProjectConfig = {
 
 const project: Project = {
   title: "Lux-Transporter",
-  client: "Kora",
-  year: "2026",
+  client: "Lux-Transporter Team",
+  year: "2024",
   description:
     "Kora wanted a neighbourhood coffee bar with a brand as easy-going as its regulars, from the awning to the iced-coffee cups.",
   scope: ["Brand Identity", "Packaging", "Merchandise"],
-  liveUrl: "https://example.com", // delete this line to hide the "View Live Site" link
+  liveUrl: "https://www.luxtransporter.com/", // delete this line to hide the "View Live Site" link
 
   blocks: [
     /* ── Block 1: two images, no text ── */
@@ -39,8 +39,8 @@ const project: Project = {
       heading: "Videos sit in a block like images.",
       text: "Turn on Show Video in a Media row, upload an MP4 or paste a hosted link in Video URL, and set the Image as its poster. **The poster shows until the video starts.**",
       media: [
-        "/nuvio/pricing.png",
-        "/nuvio/signup.png",
+        "/Lux/air.png",
+        "/Lux/sea.png",
       ],
     },
 
@@ -50,29 +50,12 @@ const project: Project = {
       heading: "Videos play on their own.",
       text: "They play muted on a loop while they're on screen and **pause when you scroll past.**",
       media: [
-        "/nuvio/dashboard-dark-wall.png",
+        "/Lux/ladning.png",
       ],
     },
 
     /* ── Block 4: two images, no text ── */
-    {
-      layout: "two",
-      media: [
-        "/nuvio/Virtual-Cards.png",
-        "/nuvio/analytics.png",
-      ],
-    },
-
-    /* ── Block 5: heading + text + one wide image ── */
-    {
-      layout: "full",
-      heading: "Mix layouts down the page.",
-      text: "Each block picks its own Layout: Full Width, 2 Columns or 3 Columns. **Alternate them to pace a case study, wide shots first and details after.**",
-      media: [
-        "/nuvio/Settings.png",
-      ],
-    },
-
+    
     /* ── Block 6: mobile screenshots, three portrait images ── */
   
   ],

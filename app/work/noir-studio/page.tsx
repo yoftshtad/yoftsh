@@ -29,7 +29,7 @@ const project: Project = {
       layout: "two",
       media: [
         "/Noir/noir.png",
-        "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=80",
+        "/Noir/dune.png",
       ],
     },
 
@@ -39,8 +39,8 @@ const project: Project = {
       heading: "Videos sit in a block like images.",
       text: "Turn on Show Video in a Media row, upload an MP4 or paste a hosted link in Video URL, and set the Image as its poster. **The poster shows until the video starts.**",
       media: [
-        "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1600&q=80",
-        "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1600&q=80",
+        "/Noir/macbook.png",
+        "/Noir/tablet.png",
       ],
     },
 
@@ -50,39 +50,13 @@ const project: Project = {
       heading: "Videos play on their own.",
       text: "They play muted on a loop while they're on screen and **pause when you scroll past.**",
       media: [
-        "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=2000&q=80",
+        "/Noir/monitor.png",
       ],
     },
 
-    /* ── Block 4: two images, no text ── */
-    {
-      layout: "two",
-      media: [
-        "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=1600&q=80",
-        "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1600&q=80",
-      ],
-    },
+ 
 
-    /* ── Block 5: heading + text + one wide image ── */
-    {
-      layout: "full",
-      heading: "Mix layouts down the page.",
-      text: "Each block picks its own Layout: Full Width, 2 Columns or 3 Columns. **Alternate them to pace a case study, wide shots first and details after.**",
-      media: [
-        "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=2000&q=80",
-      ],
-    },
-
-    /* ── Block 6: mobile screenshots, three portrait images ── */
-    {
-      layout: "three",
-      ratio: "portrait",
-      media: [
-        "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80",
-        "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80",
-        "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80",
-      ],
-    },
+    
   ],
 };
 
