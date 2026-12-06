@@ -40,7 +40,7 @@ const project: Project = {
       text: "Turn on Show Video in a Media row, upload an MP4 or paste a hosted link in Video URL, and set the Image as its poster. **The poster shows until the video starts.**",
       media: [
         "/mood-mosaic/vintage-desktop-oak-desk.png",
-        "/mood-mosaic/tablet.png",
+        "/mood-mosaic/macbook.png",
       ],
     },
 

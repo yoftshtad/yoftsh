@@ -21,7 +21,7 @@ const project: Project = {
   description:
     "Kora wanted a neighbourhood coffee bar with a brand as easy-going as its regulars, from the awning to the iced-coffee cups.",
   scope: ["Brand Identity", "Packaging", "Merchandise"],
-  liveUrl: "https://example.com", // delete this line to hide the "View Live Site" link
+  liveUrl: "https://www.figma.com/design/aDmomMif57fstxtK9svKpC/Untitled?node-id=28-11&m=dev&t=O0tQPy3Vf4cFjale-1", // delete this line to hide the "View Live Site" link
 
   blocks: [
     /* ── Block 1: two images, no text ── */

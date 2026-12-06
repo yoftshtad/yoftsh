@@ -28,7 +28,7 @@ const project: Project = {
     {
       layout: "two",
       media: [
-        "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80",
+        "/Noir/noir.png",
         "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=80",
       ],
     },
