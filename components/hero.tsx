@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Inter_Tight } from "next/font/google";
 
+
 gsap.registerPlugin(useGSAP);
 
 const font = Inter_Tight({ subsets: ["latin"], weight: ["400", "500", "600"] });
@@ -158,83 +159,94 @@ export default function Hero() {
     gsap.set(e.currentTarget.parentElement, { clearProps: "zIndex" });
   });
 
+  /*
+    HOW THE LAPTOP / DESKTOP (lg and up) FIT WORKS
+    ----------------------------------------------
+    --u is one "unit" = the smaller of 1vw and 1.6svh (capped at 20px).
+    On lg+ the section is exactly 100svh, and the text sizes, spacing and
+    card width are all multiples of --u. So the whole hero scales as one piece
+    and always fits the screen height, whatever the aspect ratio.
+    Phones and tablets (below lg) keep the previous layout untouched.
+  */
   return (
     <section
       ref={root}
       className={`${font.className}
-        relative flex min-h-[70svh] w-full flex-col overflow-hidden bg-white text-black sm:min-h-[100svh] mb-50
+        relative flex min-h-[70svh] w-full flex-col overflow-hidden bg-white text-black sm:min-h-[100svh] lg:h-[100svh] lg:min-h-0 mb-50
+        [--u:min(1vw,1.6svh,20px)]
         [--card-w:min(76vw,380px)]
         sm:[--card-w:min(62vw,560px)]
-        lg:[--card-w:min(50vw,700px)]
-        2xl:[--card-w:min(44vw,860px)]`}
+        lg:[--card-w:calc(var(--u)*48)]`}
     >
       {/* ---------- Copy ---------- */}
-      <div className="relative z-20 mx-auto flex w-full max-w-[1100px] flex-col items-center px-5 pt-[clamp(5rem,13vh,9rem)] text-center">
-        <a
-          href="#contact"
-          className="hero-badge inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-[#f4f4f4] px-4 py-2 text-[clamp(0.75rem,0.7rem+0.2vw,0.9rem)] font-semibold tracking-[-0.02em] text-black shadow-[0_4px_10px_rgba(0,0,0,0.12)] transition-shadow hover:shadow-[0_2px_6px_rgba(0,0,0,0.12)]"
-        >
-          <span
-            className="h-2 w-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]"
-            aria-hidden="true"
-          />
-          Available
-        </a>
-
-        <h1 className="mt-6 text-balance text-[clamp(2.25rem,1rem+4vw,5.5rem)] font-medium leading-[1.02] tracking-[-0.05em]">
-          {LINES.map((line, li) => (
-            <span key={li} className="block">
-              {line.map(([text, tone], wi) => (
-                <span
-                  key={wi}
-                  className="mr-[0.22em] inline-block overflow-hidden pb-[0.1em] align-bottom last:mr-0"
-                >
-                  {text === "__ROTATE__" ? (
-                    <RotatingWord />
-                  ) : (
-                    <span
-                      className={`word inline-block ${tone === "g" ? "text-[#8a8a8a]" : "text-black"}`}
-                    >
-                      {text}
-                    </span>
-                  )}
-                </span>
-              ))}
-            </span>
-          ))}
-        </h1>
-
-        <p className="hero-sub mx-auto mt-5 max-w-[34ch] text-[clamp(0.9rem,0.8rem+0.35vw,1.2rem)] font-medium leading-snug tracking-[-0.01em] text-black/50 sm:max-w-[44ch]">
-          I'm Yoftahe Tadele, a digital designer creating refined websites and digital
-          experiences with clarity, purpose and character.
-        </p>
-
-        <a
-          href="#work"
-          className="hero-cta group mt-7 inline-flex items-center gap-3 rounded-full bg-black px-6 py-3 text-[clamp(0.85rem,0.8rem+0.2vw,1rem)] font-semibold text-white shadow-[0_10px_24px_rgba(0,0,0,0.25)] transition-transform hover:scale-[1.03]"
-        >
-          View All Collections
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="transition-transform duration-300 group-hover:translate-x-1"
-            aria-hidden="true"
+      <div className="relative z-20 flex flex-col lg:flex-1 lg:justify-center lg:pt-[calc(var(--u)*5.5)]">
+        <div className="mx-auto flex w-full max-w-[1100px] flex-col items-center px-5 pt-[clamp(5rem,13vh,9rem)] text-center lg:max-w-[calc(var(--u)*76)] lg:pt-0">
+          <a
+            href="#contact"
+            className="hero-badge inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-[#f4f4f4] px-4 py-2 text-[clamp(0.75rem,0.7rem+0.2vw,0.9rem)] font-semibold tracking-[-0.02em] text-black shadow-[0_4px_10px_rgba(0,0,0,0.12)] transition-shadow hover:shadow-[0_2px_6px_rgba(0,0,0,0.12)] lg:px-[max(1rem,calc(var(--u)*1.1))] lg:py-[max(0.5rem,calc(var(--u)*0.55))] lg:text-[max(0.8125rem,calc(var(--u)*0.95))]"
           >
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </a>
+            <span
+              className="h-2 w-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]"
+              aria-hidden="true"
+            />
+            Available
+          </a>
+
+          <h1 className="mt-6 text-balance text-[clamp(2.25rem,1rem+4vw,5.5rem)] font-medium leading-[1.02] tracking-[-0.05em] lg:mt-[calc(var(--u)*1.6)] lg:text-[max(2.5rem,calc(var(--u)*5.1))]">
+            {LINES.map((line, li) => (
+              <span key={li} className="block">
+                {line.map(([text, tone], wi) => (
+                  <span
+                    key={wi}
+                    className="mr-[0.22em] inline-block overflow-hidden pb-[0.1em] align-bottom last:mr-0"
+                  >
+                    {text === "__ROTATE__" ? (
+                      <RotatingWord />
+                    ) : (
+                      <span
+                        className={`word inline-block ${tone === "g" ? "text-[#8a8a8a]" : "text-black"}`}
+                      >
+                        {text}
+                      </span>
+                    )}
+                  </span>
+                ))}
+              </span>
+            ))}
+          </h1>
+
+          <p className="hero-sub mx-auto mt-5 max-w-[34ch] text-[clamp(0.9rem,0.8rem+0.35vw,1.2rem)] font-medium leading-snug tracking-[-0.01em] text-black/50 sm:max-w-[44ch] lg:mt-[calc(var(--u)*1.4)] lg:max-w-[60ch] lg:text-[max(0.9375rem,calc(var(--u)*1.2))]">
+            I'm Yoftahe Tadele, a digital designer creating refined websites and digital
+            experiences with clarity, purpose and character.
+          </p>
+
+          <a
+            href="#work"
+            className="hero-cta group mt-7 inline-flex items-center gap-3 rounded-full bg-black px-6 py-3 text-[clamp(0.85rem,0.8rem+0.2vw,1rem)] font-semibold text-white shadow-[0_10px_24px_rgba(0,0,0,0.25)] transition-transform hover:scale-[1.03] lg:mt-[calc(var(--u)*1.9)] lg:px-[max(1.5rem,calc(var(--u)*1.7))] lg:py-[max(0.75rem,calc(var(--u)*0.85))] lg:text-[max(0.875rem,calc(var(--u)*1.05))]"
+          >
+            View All Collections
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="transition-transform duration-300 group-hover:translate-x-1"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
       </div>
 
       {/* ---------- Cards ----------
-          This block sits BELOW the copy in normal flow (never overlapping it).
-          Its minimum height is based on the card width, so the cards always fit. */}
-      <div className="relative z-10 mt-10 min-h-[calc(var(--card-w)*0.68)] flex-1">
+          Below lg: sits BELOW the copy in normal flow (never overlapping it).
+          lg and up: a fixed-height strip at the bottom of the 100svh section. */}
+      <div className="relative z-10 mt-10 min-h-[calc(var(--card-w)*0.68)] flex-1 lg:mt-0 lg:min-h-0 lg:flex-none lg:h-[calc(var(--card-w)*0.56)]">
         {CARDS.map((c, i) => (
           <div
             key={c.alt}
